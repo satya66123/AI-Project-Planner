@@ -1,0 +1,193 @@
+AI Project Planner --- Phase 0
+Document: phase.md
+Project: AI Project Planner
+Phase: Phase 0 --- Foundation and Requirements Engineering
+Current position: Subphase 0.1 --- Project Discovery and Requirement
+Analysis
+Current execution target: Day 1 --- Requirements discovery
+Status: In progress; component completion must be verified from
+actual work.
+1. Project objective
+Build an AI-powered project planning application. A user enters a
+project name, requirements, available duration, working hours, and
+constraints. The application interprets the prompt and generates a
+detailed project roadmap with a phase-wise hierarchy,
+daily/weekly/monthly targets, and progress tracking.
+
+The development roadmap for this application is organized by phases and
+hierarchy. The 30-day / 6-hours-per-day defaults below are configuration
+defaults of the application being built; they are not a substitute for
+the phase-wise development roadmap.
+2. Product planning defaults
+  Setting                                    Default
+  Project duration                           30 days
+Working hours per day                            6
+Phases                                           5
+Subphases per phase                              4
+Sub-subphases per subphase                       4
+Components per subphase                          4
+Planning method                             Hybrid
+Daily target planning                      Enabled
+Weekly target planning                     Enabled
+Monthly target planning                    Enabled
+Component-to-project progress tracking     Enabled
+
+Users can override defaults through their project prompt or settings. If
+a value is omitted, use the default. The planner must validate
+feasibility and report capacity shortfalls rather than inventing a
+schedule that cannot fit.
+3. AI providers and models
+Use the eight-provider, 30-model configuration supplied for the project:
+- Ollama (9 local models): qwen2.5:1.5b (primary default),
+  gemma2:2b, gemma3:4b, mistral:latest, phi3:latest,
+  qwen3:latest, llama3.1:latest, llama3:8b,
+  deepseek-coder:latest.
+- OpenAI (3): gpt-5-mini, gpt-4o, gpt-4o-mini.
+- Anthropic (3): claude-sonnet-4-5, claude-haiku-4-5,
+  claude-opus-4-1.
+- Google Gemini (3): gemini-3.6-flash, gemini-2.5-flash,
+  gemini-2.5-pro.
+- Mistral (3): mistral-medium-latest, mistral-large-latest,
+  mistral-small-latest.
+- Groq (3): llama-3.3-70b-versatile, llama-3.1-8b-instant,
+  mixtral-8x7b-32768.
+- Cohere (3): command-a-03-2025, command-r-plus, command-r.
+- DeepSeek (3): deepseek-chat, deepseek-reasoner,
+  deepseek-v4-flash.
+Default provider: Ollama.
+Primary default model: qwen2.5:1.5b.
+
+Model identifiers and provider availability must be validated at
+implementation time. Do not assume every listed model remains available
+or accessible. Users must be able to switch provider and model in
+application settings. Protect cloud credentials and support local Ollama
+execution.
+4. Development phase structure
+The agreed development roadmap has six phases:
+
+  Phase     Name
+  Phase 0   Foundation and Requirements Engineering
+Phase 1   Architecture and Infrastructure
+Phase 2   AI-Powered Project Planning Engine
+Phase 3   Tracking, Monitoring and Dashboard
+Phase 4   Validation, Optimization and Deployment
+Phase 5   Documentation and Release Notes
+
+The standard hierarchy is phase → subphase → sub-subphase → component →
+tasks. The previously agreed default counts are five phases, four
+subphases per phase, four sub-subphases per subphase, and four
+components per subphase for generated project plans. The six-phase
+development roadmap is an explicit project-specific addition; its
+hierarchy and 30-day allocation must be reconciled before the complete
+schedule is baselined.
+5. Phase 0 structure
+Subphase 0.1 --- Project Discovery and Requirement Analysis
+Component 0.1.1 --- Requirements Collection - Define project purpose
+and intended users. - Capture project inputs and constraints. - Identify
+primary use cases. - Collect functional expectations and acceptance
+needs. - Record assumptions, open questions, and exclusions.
+
+Component 0.1.2 --- Project Scope Definition - Define application
+boundaries and modules. - Identify initial-release capabilities. -
+Separate in-scope and out-of-scope features. - Record future extension
+points.
+
+Component 0.1.3 --- Functional Requirements - Specify project
+creation and prompt submission. - Specify AI-generated hierarchy and
+roadmap. - Specify duration, working-hour, and custom hierarchy
+handling. - Specify daily, weekly, and monthly targets. - Specify
+progress tracking, reporting, and roadmap revision.
+
+Component 0.1.4 --- Non-Functional Requirements - Specify
+performance, reliability, security, privacy, and usability. - Specify
+persistence, maintainability, and extensibility. - Specify credential
+handling and provider failure behavior. - Define measurable acceptance
+criteria.
+Subphase 0.2 --- Planning Rules and Default Configuration
+1. Default duration and working-hours configuration.
+2. Custom phase and hierarchy configuration.
+3. Planning constraints and validation rules.
+4. Project estimation and capacity requirements.
+Subphase 0.3 --- AI Planning and Tracking Requirements
+1. AI prompt interpretation requirements.
+2. Phase-wise roadmap generation requirements.
+3. Daily, weekly, and monthly tracking requirements.
+4. Hierarchical progress and project status requirements.
+Subphase 0.4 --- Technology and Development Foundation
+1. Technology stack selection.
+2. Application structure and repository setup.
+3. Development environment configuration.
+4. Initial foundation validation and documentation.
+6. Component completion rule
+Testing is included in the work and completion criteria for every
+component. Do not create separate testing-only components or treat
+testing as a final-phase-only activity.
+
+Each component follows:
+1. Plan and define acceptance criteria.
+2. Design the component.
+3. Implement it.
+4. Run component-level tests.
+5. Run relevant integration checks.
+6. Fix failures and stabilize.
+7. Document the implementation and test result.
+8. Mark complete only after evidence confirms the criteria.
+A subphase is complete only after all four components are implemented,
+tested, integrated, fixed, and documented. Phase 4 still includes an
+additional full-system validation, regression, performance, end-to-end,
+and acceptance pass.
+7. GitHub repository setup
+Proposed repository name: AI-Project-Planner
+Proposed GitHub owner: satya66123 (based on the previously used
+GitHub repository context; verify the account before creating).
+Proposed repository URL:
+https://github.com/satya66123/AI-Project-Planner (intended URL only;
+repository creation and URL availability are not yet verified).
+Repository creation checklist
+- [ ] Confirm repository owner and exact name.
+- [ ] Create a new GitHub repository named AI-Project-Planner.
+- [ ] Choose visibility (private is a sensible initial default;
+  confirm before creation).
+- [ ] Add a Python-appropriate .gitignore.
+- [ ] Add README.md and LICENSE if selected.
+- [ ] Add docs/phase.md and docs/planner_status.md.
+- [ ] Create the initial project structure after the technology stack
+  is confirmed.
+- [ ] Make the initial commit and push to the remote.
+- [ ] Record the actual repository URL, visibility, default branch,
+  and initial commit in planner_status.md.
+No repository has been created by this document-generation step. Do not
+report it as created until the GitHub action is completed and verified.
+Suggested initial repository structure
+AI-Project-Planner/
+├── README.md
+├── .gitignore
+├── docs/
+│   ├── phase.md
+│   └── planner_status.md
+├── src/
+├── tests/
+└── requirements.txt
+This is a starter proposal, not a finalized architecture. Confirm the
+technology stack and refine the structure in Phase 0.4 / Phase 1.
+8. Day 1 target
+Available target capacity: 6 working hours.
+
+  Component                             Target allocation
+  0.1.1 Requirements Collection                 1.5 hours
+0.1.2 Project Scope Definition                1.5 hours
+0.1.3 Functional Requirements                 1.5 hours
+0.1.4 Non-Functional Requirements             1.5 hours
+Total                                   6 hours
+
+This is the initial target allocation. Record actual time and actual
+completion separately. Do not mark components complete merely because
+the checklist or plan exists.
+9. Current execution focus
+Start with Component 0.1.1 --- Requirements Collection. Capture the
+requirements in a reviewable document, identify missing decisions, and
+validate the component before moving to the next component.
+
+The current Day 1 plan is a target, not evidence of completion. Update
+planner_status.md only with verified work, actual hours, test
+outcomes, blockers, and decisions.
