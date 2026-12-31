@@ -1,6 +1,6 @@
 import pytest
 
-from ai_project_planner.config import (
+from src.ai_project_planner.config import (
     DEFAULTS,
     validate_positive_int,
     validate_working_hours,

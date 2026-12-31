@@ -1,6 +1,6 @@
 import pytest
 
-from ai_project_planner.planning import PlanningRequest
+from src.ai_project_planner.planning import PlanningRequest
 
 
 def test_planning_request_uses_defaults():

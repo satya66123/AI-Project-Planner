@@ -1,6 +1,6 @@
 import pytest
 
-from ai_project_planner.capacity import estimate_capacity
+from src.ai_project_planner.capacity import estimate_capacity
 
 
 def test_default_capacity_is_180_hours():
